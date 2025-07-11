@@ -1,15 +1,17 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar } from '@/components/ui/avatar';
+import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
 
-// Mock user data
-const mockUser = {
-  username: 'developer_elite',
-  avatar_url: 'https://github.com/github.png',
-  current_streak: 15
-};
+interface UserProfile {
+  username: string;
+  full_name: string;
+  avatar_url: string;
+  current_streak: number;
+}
 
 const navigation = [
   {
@@ -40,6 +42,41 @@ const navigation = [
 
 const Sidebar: React.FC = () => {
   const location = useLocation();
+  const { user, signOut } = useAuth();
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+
+  useEffect(() => {
+    if (user) {
+      fetchUserProfile();
+    }
+  }, [user]);
+
+  const fetchUserProfile = async () => {
+    if (!user) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('username, full_name, avatar_url, current_streak')
+        .eq('user_id', user.id)
+        .single();
+
+      if (error) {
+        console.error('Error fetching profile:', error);
+        return;
+      }
+
+      if (data) {
+        setUserProfile(data);
+      }
+    } catch (error) {
+      console.error('Error fetching profile:', error);
+    }
+  };
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
 
   return (
     <div className="w-64 h-screen bg-gradient-to-b from-background via-background to-muted/10 border-r border-primary/10 flex flex-col">
@@ -61,19 +98,19 @@ const Sidebar: React.FC = () => {
           <div className="flex items-center space-x-3">
             <Avatar className="w-10 h-10 border-2 border-primary/20">
               <img 
-                src={mockUser.avatar_url} 
-                alt={mockUser.username}
+                src={userProfile?.avatar_url || 'https://github.com/github.png'} 
+                alt={userProfile?.username || 'Usuario'}
                 className="w-full h-full object-cover"
               />
             </Avatar>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-foreground truncate">
-                @{mockUser.username}
+                @{userProfile?.username || 'Cargando...'}
               </p>
               <div className="flex items-center space-x-1">
                 <span className="text-xs text-muted-foreground">Racha:</span>
                 <span className="text-xs font-semibold text-primary">
-                  {mockUser.current_streak} 🔥
+                  {userProfile?.current_streak || 0} 🔥
                 </span>
               </div>
             </div>
@@ -116,11 +153,12 @@ const Sidebar: React.FC = () => {
       <div className="p-4 border-t border-primary/10">
         <div className="space-y-2">
           <Button 
+            onClick={handleSignOut}
             variant="outline" 
             size="sm" 
-            className="w-full border-primary/20 hover:border-primary text-xs"
+            className="w-full border-destructive/30 hover:border-destructive text-destructive hover:bg-destructive/10 text-xs"
           >
-            Conectar Supabase
+            Cerrar Sesión
           </Button>
           
           <div className="text-center">

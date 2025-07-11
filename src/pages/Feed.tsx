@@ -3,39 +3,17 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import PostCard from '@/components/PostCard';
-import heroImage from '@/assets/hero-bg.jpg';
-
-// Mock data - será reemplazado con Supabase
-const mockPosts = [
-  {
-    id: '1',
-    user: {
-      username: 'developer_elite',
-      avatar_url: 'https://github.com/github.png',
-      full_name: 'Elite Developer'
-    },
-    content: 'Acabo de completar mi racha de 15 días programando. Cada línea de código cuenta para ese 1% diario. 🔥',
-    created_at: '2024-01-03T10:30:00Z'
-  },
-  {
-    id: '2',
-    user: {
-      username: 'fitness_warrior',
-      avatar_url: 'https://github.com/github.png',
-      full_name: 'Fitness Warrior'
-    },
-    content: 'Hoy corrí 5km más que ayer. El 1% no es solo una meta, es un estilo de vida. 💪',
-    created_at: '2024-01-03T09:15:00Z'
-  }
-];
+import { usePosts } from '@/hooks/usePosts';
+import { useAuth } from '@/hooks/useAuth';
 
 const Feed: React.FC = () => {
   const [newPostContent, setNewPostContent] = useState('');
+  const { posts, loading, createPost } = usePosts();
+  const { user } = useAuth();
 
-  const handleCreatePost = () => {
+  const handleCreatePost = async () => {
     if (newPostContent.trim()) {
-      // TODO: Conectar con Supabase
-      console.log('Creating post:', newPostContent);
+      await createPost(newPostContent);
       setNewPostContent('');
     }
   };
@@ -88,16 +66,40 @@ const Feed: React.FC = () => {
 
       {/* Posts Feed */}
       <div className="space-y-4">
-        {mockPosts.map((post) => (
-          <PostCard key={post.id} post={post} />
-        ))}
-      </div>
-
-      {/* Loading indicator placeholder */}
-      <div className="text-center py-8">
-        <p className="text-muted-foreground">
-          Conecta con Supabase para ver más posts en tiempo real
-        </p>
+        {loading ? (
+          <div className="text-center py-8">
+            <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4"></div>
+            <p className="text-muted-foreground">Cargando posts...</p>
+          </div>
+        ) : posts.length > 0 ? (
+          posts.map((post) => (
+            <PostCard 
+              key={post.id} 
+              post={{
+                id: post.id,
+                content: post.content,
+                created_at: post.created_at,
+                user: {
+                  username: post.profiles.username,
+                  full_name: post.profiles.full_name,
+                  avatar_url: post.profiles.avatar_url
+                }
+              }} 
+            />
+          ))
+        ) : (
+          <Card className="p-8 text-center bg-gradient-to-br from-muted/20 to-muted/10 border-primary/10">
+            <div className="space-y-4">
+              <div className="text-6xl">📝</div>
+              <h3 className="text-lg font-semibold text-foreground">
+                ¡Sé el primero en compartir!
+              </h3>
+              <p className="text-muted-foreground max-w-md mx-auto">
+                No hay posts aún. Comparte tu progreso del 1% y motiva a la comunidad.
+              </p>
+            </div>
+          </Card>
+        )}
       </div>
     </div>
   );
