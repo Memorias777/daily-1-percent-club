@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "1%",
+    "slug": "uno-por-ciento",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-status-bar",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "1% usa la cámara para registrar tu 1% del día.",
+          "photosPermission": "1% accede a tus fotos para que elijas la de hoy.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "scheme": "unoporciento",
+    "backgroundColor": "#0A0A0A"
+  }
+}
