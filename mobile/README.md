@@ -21,8 +21,8 @@ src/
     _layout.tsx     SQLiteProvider + tema oscuro
     (tabs)/
       index.tsx     Hoy
-      diario.tsx    Diario (pendiente)
-      circulo.tsx   Círculo / Ajustes (pendiente)
+      diario.tsx    Diario (timeline)
+      circulo.tsx   Círculo / Ajustes
   components/       UI reutilizable
   database/db.ts    Esquema, migraciones y consultas
   storage/photos.ts Fotos en el dispositivo

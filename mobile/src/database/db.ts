@@ -118,6 +118,17 @@ export function listEntries(db: SQLiteDatabase): Promise<Entry[]> {
   return db.getAllAsync<Entry>(`${SELECT_ENTRY} ORDER BY day DESC`);
 }
 
+/** Bytes que ocupa la base de datos (para Ajustes). */
+export async function databaseSizeInBytes(db: SQLiteDatabase): Promise<number> {
+  const pages = await db.getFirstAsync<{ page_count: number }>('PRAGMA page_count');
+  const size = await db.getFirstAsync<{ page_size: number }>('PRAGMA page_size');
+  return (pages?.page_count ?? 0) * (size?.page_size ?? 0);
+}
+
+/** 'local' (por defecto): nada sale del dispositivo. 'milestones': permite compartir hitos (v0.2). */
+export const PRIVACY_SETTING = 'privacy';
+export type Privacy = 'local' | 'milestones';
+
 export async function getSetting(db: SQLiteDatabase, key: string): Promise<string | null> {
   const row = await db.getFirstAsync<{ value: string }>(
     'SELECT value FROM settings WHERE key = ?',
