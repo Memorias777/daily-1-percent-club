@@ -1,73 +1,41 @@
-# Welcome to your Lovable project
+# 1% — diario de disciplina
 
-## Project info
+Una foto y una nota al día, con racha. Android, iOS y web desde un solo código (Expo).
+Sin cuentas ni servidor: los datos se quedan en el dispositivo.
 
-**URL**: https://lovable.dev/projects/4fcb6cc7-268c-4ba4-9fdd-2563a2e10d97
+## Arrancar
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/4fcb6cc7-268c-4ba4-9fdd-2563a2e10d97) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+npm install
 ```
 
-**Edit a file directly in GitHub**
+```bash
+npx expo start
+```
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Para la web en tu computadora: `npm run web`.
 
-**Use GitHub Codespaces**
+## Mapa del código
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+| Qué | Dónde |
+| --- | --- |
+| Pantallas (Hoy, Diario, Círculo, privacidad) | `src/app/` |
+| Reglas de racha y tipos | `src/database/model.ts` |
+| Datos en el teléfono (SQLite + archivos) | `src/database/db.ts`, `sqlite.ts`, `src/storage/photos.ts` |
+| Datos en la web (IndexedDB) | `src/database/db.web.ts` |
+| Contratos para la v0.2 (Drive, Supabase) | `src/services/types.ts` |
+| Material y guía para Play Store | `store/` |
 
-## What technologies are used for this project?
+Las fotos de la web y las del teléfono son independientes: no se sincronizan.
 
-This project is built with:
+Después de cualquier cambio corre `npm run check` (revisa tipos y corre las pruebas).
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Publicar la web
 
-## How can I deploy this project?
+Se publica en <https://memorias777.github.io/daily-1-percent-club> cuando algo entra a `main`
+(ver `.github/workflows/web.yml`). En Settings > Pages, "Source" debe ser **GitHub Actions**.
+Con el repositorio privado, GitHub Pages necesita un plan de pago.
 
-Simply open [Lovable](https://lovable.dev/projects/4fcb6cc7-268c-4ba4-9fdd-2563a2e10d97) and click on Share -> Publish.
+## Publicar en Play Store
 
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Ver [store/PLAY_STORE.md](store/PLAY_STORE.md).
